@@ -2,7 +2,7 @@
 
 A demo project for automating RDS database recreation from a snapshot.
 
-## 👀 Overview
+## Overview
 
 RDS rotation is a process of replacing a database with a new one from a snapshot. The primary usage is to create a new development database from a production database snapshot with sensitive data masked and scrubbed. Main benefits of this approach include:
 
@@ -11,11 +11,11 @@ RDS rotation is a process of replacing a database with a new one from a snapshot
 - **Streamlined database management**: Automates the process of refreshing development databases from production snapshots.
 - **Safety**: If any error occurs during the rotation process, incomplete database instance will be deleted automatically, to prevent any sensitive data from being served to development environments.
 
-## 🏗️ Architecture
+## Architecture
 
 ![System Architecture](./docs/system-architecture.png)
 
-### 📂 Key directory structure
+### Key directory structure
 
 - `infrastructure/sandbox/`: Contains the Terraform project for deploying and interacting with the sandbox environment.
   - `functions/`: Lambda functions used in the rotation workflow.
@@ -25,7 +25,7 @@ RDS rotation is a process of replacing a database with a new one from a snapshot
   - `scripts/`: Contains scripts used in the setup project, such as waiting for the bastion EC2 instance to be ready and seeding the database.
 - `scripts/`: Contains general-purpose scripts used in the project, such as connecting to the database via Session Manager.
 
-## ⚙️ Technical details
+## Technical details
 
 The main workflow consists of various AWS services such as Step Functions, Lambda, CodeBuild, and RDS, which work together to automate the database rotation process.
 
@@ -57,14 +57,14 @@ The main workflow consists of various AWS services such as Step Functions, Lambd
 
 In addition, for security reasons, the RDS instance is restored with an isolation security group. The isolation SG is only accessible from the CodeBuild environment, preventing exposure of sensitive data in the middle of the rotation process.
 
-## 💻 Getting started
+## Getting started
 
 This project contains two main Terraform projects: **setup** and **sandbox**. The former project is responsible for creating an RDS snapshot, while the latter project is for deploying and interacting with the sandbox environment to develop and test the RDS rotation workflow.
 
 > [!NOTE]
 > **setup** and **sandbox** stacks are separated intentionally for better modularity and to clearly distinguish between the initial RDS snapshot creation and the sandbox environment used for development and testing. With this separation, we can focus on each stage independently and manage resources more effectively.
 
-### 🛠️ Prerequisites
+### Prerequisites
 
 This repository uses [Nix Flakes](https://nix.dev/concepts/flakes.html) to manage tools. The following tools will be automatically installed (you must have `nix` installed):
 
@@ -79,7 +79,7 @@ Run `nix develop` to activate the environment. This will automatically install t
 
 Also note that this project requires appropriate IAM permissions, which means it requires administrative privileges for managing AWS resources such as IAM, VPC, Step Functions, EC2, RDS, Route 53, Lambda, CodeBuild, and so on.
 
-### 📝 Create initial RDS snapshot
+### Create initial RDS snapshot
 
 > [!NOTE]
 > You can use your existing snapshot (if you have one) for the setup, but it might not be 100% compatible with the sandbox environment.
@@ -102,7 +102,7 @@ You should see the final snapshot created in the AWS Management Console like bel
 
 ![Final snapshot creation](./docs/final-snapshot-creation.png)
 
-### 🚀 Provision sandbox environment
+### Provision sandbox environment
 
 Next, provision the sandbox environment by navigating to the `infrastructure/sandbox` directory and applying the Terraform configuration.
 
@@ -128,7 +128,7 @@ For this, example command is exposed as Terraform output. You can run it directl
 $ sh -c "$(terraform output -raw psql_command)"
 ```
 
-## 🧹 Cleanup
+## Cleanup
 
 Because RDS instances are created and managed by Step Functions, `terraform destroy` will not automatically delete them. You will encounter error messages indicating that the RDS instances cannot be deleted, for example:
 
